@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mealy - Moore Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div>
+        <h1>Mealy ↔ Moore Converter</h1>
+        <p>Finite State Machine Conversion Simulator</p>
+    </div>
+    <span class="header-tag">AUTOMATA THEORY</span>
+</header>
+
+<main class="container">
+
+    <section class="panel intro">
+        <h2>Machine Converter</h2>
+        <p>Convert Mealy machines into Moore machines and Moore machines into Mealy machines. Explore state diagrams, transition tables and conversion steps.</p>
+    </section>
+
+    <section class="panel">
+        <h2>1. Select Conversion</h2>
+
+        <div class="direction-grid">
+            <button class="direction active" data-direction="mealy-to-moore">
+                Mealy → Moore
+            </button>
+
+            <button class="direction" data-direction="moore-to-mealy">
+                Moore → Mealy
+            </button>
+        </div>
+
+        <p id="directionDescription" class="muted">
+            Enter transition outputs for a Mealy machine.
+        </p>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <h2>2. Machine Configuration</h2>
+            <button id="sampleBtn" class="secondary">Load Sample</button>
+        </div>
+
+        <div class="form-grid">
+            <div>
+                <label>States</label>
+                <input id="states" placeholder="A, B, C">
+            </div>
+
+            <div>
+                <label>Input Alphabet</label>
+                <input id="alphabet" placeholder="0, 1">
+            </div>
+
+            <div>
+                <label>Start State</label>
+                <input id="startState" placeholder="A">
+            </div>
+        </div>
+
+        <div id="mooreOutputSection" class="hidden">
+            <h3>State Outputs</h3>
+            <p class="muted">Enter outputs in the format A=0, B=1</p>
+            <input id="stateOutputs" placeholder="A=0, B=1">
+        </div>
+
+        <h3>Transitions</h3>
+
+        <div class="transition-inputs">
+            <input id="fromState" placeholder="From state">
+            <input id="inputSymbol" placeholder="Input">
+            <input id="toState" placeholder="To state">
+            <input id="transitionOutput" placeholder="Output">
+            <button id="addTransitionBtn" class="secondary">Add</button>
+        </div>
+
+        <p id="transitionHint" class="muted">
+            For Mealy machines, enter an output for every transition.
+        </p>
+
+        <div id="transitionList" class="transition-list">
+            <p class="muted">No transitions added yet.</p>
+        </div>
+
+        <button id="convertBtn" class="primary">Convert Machine</button>
+
+        <p id="errorMessage" class="error"></p>
+    </section>
+
+    <section id="results" class="hidden">
+
+        <section class="panel">
+            <h2>3. Conversion Results</h2>
+
+            <div class="result-grid">
+                <div>
+                    <h3>Original Machine</h3>
+                    <div id="originalGraph" class="diagram"></div>
+                </div>
+
+                <div>
+                    <h3>Converted Machine</h3>
+                    <div id="convertedGraph" class="diagram"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>4. Converted Machine Details</h2>
+            <div id="machineDetails"></div>
+        </section>
+
+        <section class="panel">
+            <h2>5. Conversion Steps</h2>
+            <ol id="stepsList" class="steps-list"></ol>
+        </section>
+
+        <section class="panel">
+            <h2>6. Test an Input String</h2>
+
+            <div class="test-row">
+                <input id="testString" placeholder="Enter a string, e.g. 0101">
+                <button id="testBtn" class="primary">Test String</button>
+            </div>
+
+            <div id="testResult"></div>
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Mealy–Moore Converter | Automata Theory Project</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
